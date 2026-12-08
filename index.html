@@ -84,25 +84,50 @@
     </div>
     <footer>Powered by AI · Your ideas, organised.</footer>
   </main>
-  <script>
-    function sendMessage() {
-      const input = document.getElementById("prompt");
-      const chat = document.getElementById("chat");
-      const message = input.value.trim();
-      if (!message) return;
+  
+<script>
+const API_URL = "https://personal-ai-agent.sakshijain1989.workers.dev/";
 
-      const user = document.createElement("div");
-      user.className = "message user";
-      user.textContent = message;
-      chat.appendChild(user);
+async function sendMessage() {
+  const input = document.getElementById("prompt");
+  const chat = document.getElementById("chat");
+  const message = input.value.trim();
 
-      const reply = document.createElement("div");
-      reply.className = "message agent";
-      reply.textContent = "Your AI connection will be activated in a later step.";
-      chat.appendChild(reply);
+  if (!message) return;
 
-      input.value = "";
+  const user = document.createElement("div");
+  user.className = "message user";
+  user.textContent = message;
+  chat.appendChild(user);
+
+  input.value = "";
+
+  const reply = document.createElement("div");
+  reply.className = "message agent";
+  reply.textContent = "Thinking...";
+  chat.appendChild(reply);
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI request failed");
     }
-  </script>
+
+    reply.textContent = data.reply;
+  } catch (error) {
+    reply.textContent = "Sorry, something went wrong. Please try again.";
+  }
+}
+</script>
+
 </body>
 </html>
