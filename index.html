@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal AI Agent</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f3ef;
+      color: #242424;
+    }
+    header {
+      padding: 22px;
+      border-bottom: 1px solid #ddd;
+      background: white;
+    }
+    header h2 { margin: 0; }
+    main {
+      max-width: 850px;
+      margin: 45px auto;
+      padding: 20px;
+    }
+    .welcome { text-align: center; margin-bottom: 35px; }
+    .welcome h1 { font-size: 36px; }
+    .welcome p { color: #777; }
+    #chat {
+      background: white;
+      border: 1px solid #e5e2dc;
+      border-radius: 16px;
+      padding: 20px;
+      min-height: 280px;
+    }
+    .message {
+      padding: 13px;
+      margin: 10px 0;
+      border-radius: 12px;
+      line-height: 1.5;
+    }
+    .user { background: #eeeae2; }
+    .agent { background: #f5f3ef; }
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 14px 20px;
+      background: #242424;
+      color: white;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    footer { text-align: center; color: #999; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <header><h2>✦ Personal AI Agent</h2></header>
+  <main>
+    <section class="welcome">
+      <h1>Your personal assistant.</h1>
+      <p>Think, plan, create and get things done.</p>
+    </section>
+    <section id="chat">
+      <div class="message agent">
+        Hello! I'm your personal AI agent. How can I help you today?
+      </div>
+    </section>
+    <div class="input-area">
+      <input id="prompt" placeholder="Ask me anything...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+    <footer>Powered by AI · Your ideas, organised.</footer>
+  </main>
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("prompt");
+      const chat = document.getElementById("chat");
+      const message = input.value.trim();
+      if (!message) return;
+
+      const user = document.createElement("div");
+      user.className = "message user";
+      user.textContent = message;
+      chat.appendChild(user);
+
+      const reply = document.createElement("div");
+      reply.className = "message agent";
+      reply.textContent = "Your AI connection will be activated in a later step.";
+      chat.appendChild(reply);
+
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
