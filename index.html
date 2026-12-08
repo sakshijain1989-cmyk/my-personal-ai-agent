@@ -124,7 +124,7 @@ async function sendMessage() {
 
     reply.textContent = data.reply;
   } catch (error) {
-    reply.textContent = "Sorry, something went wrong. Please try again.";
+    reply.textContent = reply.textContent = error.message;
   }
 }
 </script>
